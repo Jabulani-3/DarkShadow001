@@ -1,0 +1,352 @@
+<xml xmlns="https://developers.google.com/blockly/xml" is_dbot="true" collection="false">
+  <variables>
+    <variable id=".L,k=kNrt]2V=QP/cWZP">Stake</variable>
+    <variable id="h^T2S#)i%N}M2iJk*zq0">currentDigit</variable>
+    <variable id="m=(26v?u)N/1HQ%4[K45">DigitToUse</variable>
+    <variable id="0`-mbcCQ9EhYB^~YW)96">Prediction</variable>
+    <variable id="a2DJmGk=u(./{T?LQg}D">InitialStake</variable>
+    <variable id="M8D|?s83y/wv~X_2$R:N">Martingale</variable>
+    <variable id="cC4S4GkLz7VpQrXtW9yH">MaxLossStreak</variable>
+    <variable id="dD5T5HlM0WqRsYvX0zJ">LossCount</variable>
+    <variable id="eE6U6ImN1XrStZwYa1K">MaxStake</variable>
+  </variables>
+  
+  <!-- ===== TRADE DEFINITION BLOCK ===== -->
+  <block type="trade_definition" id="cvr[tt$OtXr^*v/wW)^t" deletable="false" x="0" y="60">
+    <statement name="TRADE_OPTIONS">
+      <block type="trade_definition_market" id="@hMX#2(5[DQ^,Uff6bE/" deletable="false" movable="false">
+        <field name="MARKET_LIST">synthetic_index</field>
+        <field name="SUBMARKET_LIST">random_index</field>
+        <field name="SYMBOL_LIST">R_25</field>
+        <next>
+          <block type="trade_definition_tradetype" id="VG6z|B9b.#wdp,qNQ7Ca" deletable="false" movable="false">
+            <field name="TRADETYPECAT_LIST">digits</field>
+            <field name="TRADETYPE_LIST">overunder</field>
+            <next>
+              <block type="trade_definition_contracttype" id="#TBnnrI!!1IhClKapwt?" deletable="false" movable="false">
+                <field name="TYPE_LIST">both</field>
+                <next>
+                  <block type="trade_definition_candleinterval" id=":6U3faNZ}1Q)qCk+CRFQ" deletable="false" movable="false">
+                    <field name="CANDLEINTERVAL_LIST">60</field>
+                    <next>
+                      <block type="trade_definition_restartbuysell" id="kbBg:#Ga0uD(2i5Ox|+6" deletable="false" movable="false">
+                        <field name="TIME_MACHINE_ENABLED">FALSE</field>
+                        <next>
+                          <block type="trade_definition_restartonerror" id="^ZK5Tp#g=hQq~.k|4?@N" deletable="false" movable="false">
+                            <field name="RESTARTONERROR">FALSE</field>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+    
+    <!-- ===== INITIALIZATION ===== -->
+    <statement name="INITIALIZATION">
+      <block type="variables_set" id="init_stake">
+        <field name="VAR" id=".L,k=kNrt]2V=QP/cWZP">Stake</field>
+        <value name="VALUE">
+          <block type="math_number" id="init_stake_num">
+            <field name="NUM">1</field>
+          </block>
+        </value>
+        <next>
+          <block type="variables_set" id="init_digit">
+            <field name="VAR" id="m=(26v?u)N/1HQ%4[K45">DigitToUse</field>
+            <value name="VALUE">
+              <block type="math_number" id="init_digit_num">
+                <field name="NUM">0</field>
+              </block>
+            </value>
+            <next>
+              <block type="variables_set" id="init_pred">
+                <field name="VAR" id="0`-mbcCQ9EhYB^~YW)96">Prediction</field>
+                <value name="VALUE">
+                  <block type="math_number" id="init_pred_num">
+                    <field name="NUM">5</field>
+                  </block>
+                </value>
+                <next>
+                  <block type="variables_set" id="init_initial">
+                    <field name="VAR" id="a2DJmGk=u(./{T?LQg}D">InitialStake</field>
+                    <value name="VALUE">
+                      <block type="math_number" id="init_initial_num">
+                        <field name="NUM">1</field>
+                      </block>
+                    </value>
+                    <next>
+                      <block type="variables_set" id="init_mart">
+                        <field name="VAR" id="M8D|?s83y/wv~X_2$R:N">Martingale</field>
+                        <value name="VALUE">
+                          <block type="math_number" id="init_mart_num">
+                            <field name="NUM">2</field>
+                          </block>
+                        </value>
+                        <next>
+                          <block type="variables_set" id="init_maxloss">
+                            <field name="VAR" id="cC4S4GkLz7VpQrXtW9yH">MaxLossStreak</field>
+                            <value name="VALUE">
+                              <block type="math_number" id="init_maxloss_num">
+                                <field name="NUM">5</field>
+                              </block>
+                            </value>
+                            <next>
+                              <block type="variables_set" id="init_losscount">
+                                <field name="VAR" id="dD5T5HlM0WqRsYvX0zJ">LossCount</field>
+                                <value name="VALUE">
+                                  <block type="math_number" id="init_losscount_num">
+                                    <field name="NUM">0</field>
+                                  </block>
+                                </value>
+                                <next>
+                                  <block type="variables_set" id="init_maxstake">
+                                    <field name="VAR" id="eE6U6ImN1XrStZwYa1K">MaxStake</field>
+                                    <value name="VALUE">
+                                      <block type="math_number" id="init_maxstake_num">
+                                        <field name="NUM">32</field>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </next>
+                              </block>
+                            </next>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+    
+    <!-- ===== SUBMARKET / TRADE OPTIONS ===== -->
+    <statement name="SUBMARKET">
+      <block type="trade_definition_tradeoptions" id="yI_.]ozBVr;@Nwo=:ti0">
+        <mutation xmlns="http://www.w3.org/1999/xhtml" has_first_barrier="false" has_second_barrier="false" has_prediction="true"></mutation>
+        <field name="DURATIONTYPE_LIST">t</field>
+        <value name="DURATION">
+          <shadow type="math_number_positive" id="dur_shadow">
+            <field name="NUM">1</field>
+          </shadow>
+        </value>
+        <value name="AMOUNT">
+          <shadow type="math_number_positive" id="amt_shadow">
+            <field name="NUM">1</field>
+          </shadow>
+          <block type="variables_get" id="amt_var">
+            <field name="VAR" id=".L,k=kNrt]2V=QP/cWZP">Stake</field>
+          </block>
+        </value>
+        <value name="PREDICTION">
+          <shadow type="math_number_positive" id="pred_shadow" inline="true">
+            <field name="NUM">1</field>
+          </shadow>
+          <block type="variables_get" id="pred_var">
+            <field name="VAR" id="0`-mbcCQ9EhYB^~YW)96">Prediction</field>
+          </block>
+        </value>
+      </block>
+    </statement>
+  </block>
+  
+  <!-- ===== DURING PURCHASE: Extract last digit from tick ===== -->
+  <block type="during_purchase" id="X6hwm[/-d1oy~k:BE,hb" x="900" y="60">
+    <statement name="DURING_PURCHASE_STACK">
+      <block type="tick_analysis" id="tick_analysis1">
+        <field name="TICK_ANALYSIS_PROPERTY">decimal</field>
+        <field name="DIGIT">last</field>
+        <statement name="TICK_ANALYSIS_OUTPUT">
+          <block type="variables_set" id="set_currentDigit">
+            <field name="VAR" id="h^T2S#)i%N}M2iJk*zq0">currentDigit</field>
+            <value name="VALUE">
+              <block type="tick_analysis_result" id="tick_result1"></block>
+            </value>
+          </block>
+        </statement>
+      </block>
+    </statement>
+  </block>
+  
+  <!-- ===== AFTER PURCHASE: Win/Loss handling with Martingale ===== -->
+  <block type="after_purchase" id="N9CLQ*ju1C|#~66}GD|C" x="900" y="292">
+    <statement name="AFTERPURCHASE_STACK">
+      <block type="controls_if" id="result_check">
+        <mutation xmlns="http://www.w3.org/1999/xhtml" else="1"></mutation>
+        <value name="IF0">
+          <block type="contract_check_result" id="check_loss">
+            <field name="CHECK_RESULT">loss</field>
+          </block>
+        </value>
+        
+        <!-- ===== LOSS BRANCH ===== -->
+        <statement name="DO0">
+          <block type="variables_set" id="lc_inc1">
+            <field name="VAR" id="dD5T5HlM0WqRsYvX0zJ">LossCount</field>
+            <value name="VALUE">
+              <block type="math_arithmetic" id="lc_inc2">
+                <field name="OP">ADD</field>
+                <value name="A">
+                  <shadow type="math_number" id="lc_inc3">
+                    <field name="NUM">1</field>
+                  </shadow>
+                  <block type="variables_get" id="lc_inc4">
+                    <field name="VAR" id="dD5T5HlM0WqRsYvX0zJ">LossCount</field>
+                  </block>
+                </value>
+                <value name="B">
+                  <shadow type="math_number" id="lc_inc5">
+                    <field name="NUM">1</field>
+                  </shadow>
+                </value>
+              </block>
+            </value>
+            <next>
+              <block type="controls_if" id="mls_check1">
+                <mutation xmlns="http://www.w3.org/1999/xhtml" else="1"></mutation>
+                <value name="IF0">
+                  <block type="logic_compare" id="mls_check2">
+                    <field name="OP">GTE</field>
+                    <value name="A">
+                      <block type="variables_get" id="mls_check3">
+                        <field name="VAR" id="dD5T5HlM0WqRsYvX0zJ">LossCount</field>
+                      </block>
+                    </value>
+                    <value name="B">
+                      <block type="variables_get" id="mls_check4">
+                        <field name="VAR" id="cC4S4GkLz7VpQrXtW9yH">MaxLossStreak</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                
+                <!-- Max loss streak reached -->
+                <statement name="DO0">
+                  <block type="notify" id="mls_stop1">
+                    <field name="NOTIFICATION_TYPE">error</field>
+                    <field name="NOTIFICATION_SOUND">silent</field>
+                    <value name="MESSAGE">
+                      <shadow type="text" id="mls_stop2">
+                        <field name="TEXT">Max loss streak reached. Bot stopped.</field>
+                      </shadow>
+                    </value>
+                  </block>
+                </statement>
+                
+                <!-- Still within max loss streak: Martingale -->
+                <statement name="ELSE">
+                  <block type="variables_set" id="mart_stake">
+                    <field name="VAR" id=".L,k=kNrt]2V=QP/cWZP">Stake</field>
+                    <value name="VALUE">
+                      <block type="math_arithmetic" id="mart_multiply">
+                        <field name="OP">MULTIPLY</field>
+                        <value name="A">
+                          <shadow type="math_number" id="mart_multiply_shadow">
+                            <field name="NUM">1</field>
+                          </shadow>
+                          <block type="variables_get" id="mart_curr_stake">
+                            <field name="VAR" id=".L,k=kNrt]2V=QP/cWZP">Stake</field>
+                          </block>
+                        </value>
+                        <value name="B">
+                          <shadow type="math_number" id="mart_multiply_shadow2">
+                            <field name="NUM">1</field>
+                          </shadow>
+                          <block type="variables_get" id="mart_factor">
+                            <field name="VAR" id="M8D|?s83y/wv~X_2$R:N">Martingale</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <next>
+                      <block type="controls_if" id="ms_check1">
+                        <value name="IF0">
+                          <block type="logic_compare" id="ms_check2">
+                            <field name="OP">GT</field>
+                            <value name="A">
+                              <block type="variables_get" id="ms_check3">
+                                <field name="VAR" id=".L,k=kNrt]2V=QP/cWZP">Stake</field>
+                              </block>
+                            </value>
+                            <value name="B">
+                              <block type="variables_get" id="ms_check4">
+                                <field name="VAR" id="eE6U6ImN1XrStZwYa1K">MaxStake</field>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                        <!-- Cap at MaxStake -->
+                        <statement name="DO0">
+                          <block type="variables_set" id="ms_cap1">
+                            <field name="VAR" id=".L,k=kNrt]2V=QP/cWZP">Stake</field>
+                            <value name="VALUE">
+                              <block type="variables_get" id="ms_cap2">
+                                <field name="VAR" id="eE6U6ImN1XrStZwYa1K">MaxStake</field>
+                              </block>
+                            </value>
+                            <next>
+                              <block type="notify" id="ms_notify1">
+                                <field name="NOTIFICATION_TYPE">success</field>
+                                <field name="NOTIFICATION_SOUND">silent</field>
+                                <value name="MESSAGE">
+                                  <shadow type="text" id="ms_notify2">
+                                    <field name="TEXT">Stake capped at MaxStake</field>
+                                  </shadow>
+                                </value>
+                                <next>
+                                  <block type="trade_again" id="ta_after_loss_capped"></block>
+                                </next>
+                              </block>
+                            </next>
+                          </block>
+                        </statement>
+                        <!-- No cap needed -- just trade again -->
+                        <statement name="ELSE">
+                          <block type="trade_again" id="ta_after_loss2"></block>
+                        </statement>
+                      </block>
+                    </next>
+                  </block>
+                </statement>
+              </block>
+            </next>
+          </block>
+        </statement>
+        
+        <!-- ===== WIN BRANCH ===== -->
+        <statement name="ELSE">
+          <block type="variables_set" id="win_reset_stake">
+            <field name="VAR" id=".L,k=kNrt]2V=QP/cWZP">Stake</field>
+            <value name="VALUE">
+              <block type="variables_get" id="win_get_initial">
+                <field name="VAR" id="a2DJmGk=u(./{T?LQg}D">InitialStake</field>
+              </block>
+            </value>
+            <next>
+              <block type="variables_set" id="win_reset_losscount">
+                <field name="VAR" id="dD5T5HlM0WqRsYvX0zJ">LossCount</field>
+                <value name="VALUE">
+                  <block type="math_number" id="win_reset_losscount_num">
+                    <field name="NUM">0</field>
+                  </block>
+                </value>
+                <next>
+                  <block type="trade_again" id="ta_after_win"></block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </statement>
+      </block>
+    </statement>
+  </block>
+</xml>
